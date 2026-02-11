@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submissions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>All Submissions</h2>
+  <ul id="list"></ul>
+
+  <script>
+    let submissions = JSON.parse(localStorage.getItem("contacts")) || [];
+    let list = document.getElementById("list");
+
+    if (submissions.length === 0) {
+      list.innerHTML = "<li>No submissions yet.</li>";
+    } else {
+      submissions.forEach(s => {
+        list.innerHTML += `<li><strong>${s.name}</strong> - ${s.email} <br> ${s.message}</li>`;
+      });
+    }
+  </script>
+</body>
+</html>
